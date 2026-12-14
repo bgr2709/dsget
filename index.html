@@ -39,6 +39,8 @@
     </section>
   </main>
   <dialog id="add-dialog"><form id="add-form" method="dialog"><div class="dialog-head"><h2>Ajouter un téléchargement</h2><button type="button" class="close" id="add-close">×</button></div><label>Liens (HTTP, HTTPS, FTP ou magnet)<textarea id="uri" rows="4" placeholder="Colle un ou plusieurs liens, un par ligne"></textarea></label><label>Fichier torrent<input id="torrent" type="file" accept=".torrent,application/x-bittorrent"></label><div class="dialog-actions"><button type="button" class="secondary" id="add-cancel">Annuler</button><button type="submit" class="primary" id="add-submit">Ajouter</button></div><p id="add-error" class="error"></p></form></dialog>
+  <dialog id="detail-dialog" class="wide-dialog"><div class="dialog-head detail-head"><div><h2 id="detail-title">Détails</h2><p id="detail-status" class="muted"></p></div><button type="button" class="close" id="detail-close" aria-label="Fermer">×</button></div><div id="detail-content"></div></dialog>
+  <dialog id="folder-dialog" class="folder-dialog"><div class="dialog-head"><h2>Choisir un dossier</h2><button type="button" class="close" id="folder-close">×</button></div><div class="folder-path"><button id="folder-up" class="secondary" disabled>↑</button><span id="folder-current">Partages disponibles</span></div><div id="folder-list" class="folder-list"></div><p id="folder-error" class="error"></p><div class="dialog-actions"><button class="secondary" id="folder-cancel" type="button" onclick="document.getElementById('folder-dialog').close()">Annuler</button><button class="primary" id="folder-choose" type="button">Choisir ce dossier</button></div></dialog>
   <div id="toast" class="toast" role="status"></div>
   <script src="./app.js" defer></script>
 </body>
