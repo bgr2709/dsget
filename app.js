@@ -6,7 +6,7 @@ function params(o){return new URLSearchParams(Object.entries(o).filter(([,v])=>v
 async function api(path,values={},method="GET",sid=true){
  const p={...values};if(sid&&state.sid)p._sid=state.sid;
  let url="./api.php?endpoint="+encodeURIComponent(path),opts={method,headers:{}};
- if(method==="GET")url+="?"+params(p).toString();
+ if(method==="GET")url+="&"+params(p).toString();
  else{opts.headers["Content-Type"]="application/x-www-form-urlencoded;charset=UTF-8";opts.body=params(p).toString()}
  let response;
  try{response=await fetch(url,opts)}catch(e){throw new Error("Communication avec le relais du NAS impossible. Vérifie que api.php est bien installé dans le dossier DSGet. Détail : "+e.message)}
