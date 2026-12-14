@@ -32,7 +32,7 @@ $url = 'http://127.0.0.1:5000/webapi/' . $endpoint;
 $query = $_GET;
 unset($query['endpoint']);
 
-if ($method === 'GET' && $query) {
+if ($query) {
     $url .= '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
 }
 
