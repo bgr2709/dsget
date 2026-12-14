@@ -4,7 +4,7 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-function fail(int $status, string $message): never {
+function fail(int $status, string $message) {
     http_response_code($status);
     echo json_encode(['success' => false, 'error' => ['code' => $status], 'message' => $message], JSON_UNESCAPED_UNICODE);
     exit;
