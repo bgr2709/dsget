@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>DSGet</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-icon">↓</span><span>DSGet</span></div><div id="connection" class="connection"><i></i><span>Déconnecté</span></div></header>
+  <main>
+    <section id="login-view" class="panel login-panel">
+      <div class="intro"><div class="hero-icon">↓</div><h1>Download Station</h1><p>Connecte-toi directement à ton Synology NAS.</p></div>
+      <form id="login-form">
+        <label>Adresse du NAS<input id="server" name="server" type="url" placeholder="https://nas.mondomaine.fr:5001" autocomplete="url" required></label>
+        <label>Identifiant<input id="username" name="username" autocomplete="username" required></label>
+        <label>Mot de passe<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <label id="otp-wrap" class="hidden">Code de validation<input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Code 2FA"></label>
+        <button id="login-button" class="primary" type="submit">Se connecter</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <div class="security-note">Connexion directe au NAS. Aucun identifiant n'est envoyé à un service tiers.</div>
+    </section>
+    <section id="app-view" class="hidden">
+      <div class="toolbar"><div><h1>Téléchargements</h1><p id="last-refresh">Actualisation automatique</p></div><button id="add-open" class="round primary" aria-label="Ajouter">＋</button></div>
+      <nav id="filters" class="filters" aria-label="Filtres">
+        <button class="filter active" data-filter="all">Tous</button><button class="filter" data-filter="active">En cours</button><button class="filter" data-filter="paused">En pause</button><button class="filter" data-filter="done">Terminés</button><button class="filter" data-filter="seeding">Partage</button><button class="filter" data-filter="error">Erreurs</button>
+      </nav>
+      <div id="task-list" class="task-list"></div>
+      <div id="empty" class="empty hidden"><div>⇩</div><strong>Aucun téléchargement</strong><span>Ajoute un lien ou un fichier torrent.</span></div>
+      <p id="app-error" class="error center" role="status"></p>
+      <button id="logout" class="text-button">Se déconnecter</button>
+    </section>
+  </main>
+  <dialog id="add-dialog"><form id="add-form" method="dialog"><div class="dialog-head"><h2>Ajouter un téléchargement</h2><button type="button" class="close" id="add-close">×</button></div><label>Liens (HTTP, HTTPS, FTP ou magnet)<textarea id="uri" rows="4" placeholder="Colle un ou plusieurs liens, un par ligne"></textarea></label><label>Fichier torrent<input id="torrent" type="file" accept=".torrent,application/x-bittorrent"></label><div class="dialog-actions"><button type="button" class="secondary" id="add-cancel">Annuler</button><button type="submit" class="primary" id="add-submit">Ajouter</button></div><p id="add-error" class="error"></p></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
