@@ -2,6 +2,8 @@
 
 Progressive Web App pour piloter Synology Download Station depuis iPhone, iPad et ordinateur.
 
+L'interface reprend le design de l'application iOS DS get (barre orange #FB8C00, liste à glisser, feuilles modales, mode clair/sombre automatique).
+
 ## Déploiement
 Le workflow GitHub Actions publie automatiquement le contenu du dépôt sur GitHub Pages à chaque push sur `main`. Dans **Settings → Pages**, choisir **GitHub Actions** comme source si ce n'est pas déjà fait.
 
